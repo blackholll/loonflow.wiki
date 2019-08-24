@@ -1,5 +1,5 @@
 ## V0.3.X
-* [Getting Started with Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Getting-Started-with-Kingfisher)
+* [Getting Started with Kingfisher](https://github.com/blackholll/loonflow/blob/master/docs/index.md#%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%94%AF%E6%8C%81)
 * [Install Kingfisher](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
 * [Cheat Sheet](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 * [API Reference](http://onevcat.github.io/Kingfisher/)
