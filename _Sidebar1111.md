@@ -1,5 +1,5 @@
 ## 关于loonflow
-* [loonflow是什么](https://github.com/blackholll/loonflow/blob/master/docs/index.md#%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%94%AF%E6%8C%81)
+* [loonflow是什么](https://github.com/blackholll/loonflow/wiki/latest#loonflow%E6%98%AF%E4%BB%80%E4%B9%88)
 * [前言](https://github.com/onevcat/Kingfisher/wiki/Installation-Guide)
 * [操作系统支持](https://github.com/onevcat/Kingfisher/wiki/Cheat-Sheet)
 * [如何获取代码](http://onevcat.github.io/Kingfisher/)
