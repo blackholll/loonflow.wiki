@@ -103,6 +103,294 @@ python manage.py migrate
 注意:
 - loonflow中的用户只是用于流转的时候确定新的处理人，无需要用户登录loonflow的管理后台，所以同步脚本中往loonflow插入用户记录时，密码随便插入。 当然超级管理员除外(超级管理员可以通过python manage.py createsuperuser命令来创建)
 - 用户表中 dept_id为loonflow的部门表中主键id， 非你司用户信息中的部门id。 同步部门时可以将你司部门id保存在loonflow部门表中的label字段中来关联. label字段建议使用字段的json格式，方便以后扩展。如{"source_dept_id":11}
+#### 工作流配置
+###### 自定义通知
+![自定义通知](https://github.com/blackholll/loonflow/blob/master/docs/images/notice_manage.png)
+###### 自定义执行脚本
+![自定义执行脚本](https://github.com/blackholll/loonflow/blob/master/docs/images/run_script.png)
+###### 新建工作流
+![新建工作流](https://github.com/blackholll/loonflow/blob/master/docs/images/new_workflow.png)
+###### 新建自定义字段
+![新建自定义字段](https://github.com/blackholll/loonflow/blob/master/docs/images/workflow_custom_field_config.png)
+###### 新建状态
+![新建状态](https://github.com/blackholll/loonflow/raw/master/docs/images/workflow_state_config.png)
+###### 新建流转
+工作流流转控制工单状态的变化，流转的名称即工单处理中的按钮的名称，用户点击工单后，系统通过此表中的配置获取到下个状态信息，以更新工单的状态以及做相应的其他操作(执行脚本、通知相关人员等等) 
+![新建流转](https://github.com/blackholll/loonflow/blob/master/docs/images/workflow_transiton_config.png)
+###### 校验配置是否正确
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/flow_chart_entry1.png)
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/flow_chart_entry2.png)
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/flowchart.png)
+###### 注意
+- 当某个状态的参与人配置为脚本时，其直连下个状态只能有一个。因为脚本执行完成后会只获取一个下个状态来自动流转
+- 当状态下配置了子工作流,其处理人类型需要为个人，处理人为'loonrobot',.且其直连下个状态只能一个，因为所有子工单都结束后会自动流转到下个状态(只取一个)
+- 一些内置字段不得作为工作流自定义字段,在设置自定义字段时，字段名字尽量特殊点,如yw_username, oa_title等。这些字段包括但不限于以下:
+```
+title,workflow_id, sn, state_id, parent_ticket_id, parent_ticket_state_id, participant_type_id, participant, relation, in_add_node, add_node_man, transition_id, suggestion, usernane, creator, gmt_created, gmt_modified, is_deleted
+
+```
+## API文档
+#### 接口调用鉴权
+Loonflow作为工作流引擎，正确是的使用姿势是各个系统的后端通过http api调用按照各自的需求来完成工单展示、工单新建、工单处理逻辑
+在loonflow的管理后台中"账户-调用token"中新新增记录.填写调用方app_name新增后会生成一个签名token.调用方将签名信息写到http header中来调用具体的api 签名算法如下:
+```
+import time
+timestamp = str(time.time())[:10]
+ori_str = timestamp + token
+signature = hashlib.md5(ori_str.encode(encoding='utf-8')).hexdigest()
+```
+api调用:
+```
+import requests
+
+headers = dict(signature=signature, timestamp=timestamp, appname=app_name, username=username)
+
+# get
+get_data = dict(per_page=20, category='all')
+r = requests.get('http://127.0.0.1:8000/api/v1.0/tickets', headers=headers, params=get_data)
+result = r.json()
+
+# post
+data = dict(target_username='lisi', suggestion='请协助提供更多信息')
+r = requests.post('http://127.0.0.1:8000/api/v1.0/tickets/{ticket_id}/add_node', headers=headers, json=data)
+result = r.json()
+
+# patch
+requsts.patch,传参同post
+
+# put
+requests.put, 传参同post
+```
+注意:
+settings/dev中将签名校验部分(service.permission.api_permission.ApiPermissionCheck)注释掉了。settings/pro中开启的
+
+#### 接口调用逻辑
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/new_ticket.jpg)
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/handle_ticket.jpg)
+
+#### 工作流相关接口
+
+###### 获取工作流列表
+- URL
+api/v1.0/workflows
+- method
+get
+- 使用场景
+获取到工作流列表后，用户选择对应的工作流来新建对应的工单。如果需要多级类型，可以在调用方系统保存对应关系。如调用方的“权限申请-VPN权限申请“对应loonflow中id为1的workflow,调用方的“权限申请-服务器权限申请“对应loonflow中id为2的workflow
+- 请求参数
+
+参数名 | 类型 | 必填 | 说明
+---|---|---|---
+page| int | 否 | 页码，默认1
+per_page| int | 否 | 每页个数，默认10
+name | varchar | 否 | 支持根据workflow name模糊查询
+
+- 返回数据
+
+```
+{
+	"code": 0,
+	"data": {
+		"total": 2,
+		"page": 1,
+		"per_page": 10,
+		"value": [{
+			"name": "请假申请",
+			"creator": "admin",
+			"description": "请假申请",
+			"gmt_created": "2018-04-23 20:49:32"
+		}, {
+			"name": "vpn申请",
+			"creator": "admin",
+			"description": "vpn权限申请",
+			"gmt_created": "2018-05-06 12:32:36"
+		}]
+	},
+	"msg": ""
+}
+```
+
+###### 获取工作流初始状态
+- URL
+api/v1.0/workflows/{workflow_id}/init_state
+- method
+get
+- 请求参数
+无
+
+- 返回数据
+```
+{
+	"msg": "",
+	"code": 0,
+	"data": {
+		"order_id": 0,
+		"workflow_id": 1,
+		"name": "新建中",
+		"participant_type_id": 1,
+		"distribute_type_id": 1,
+		"participant": "wangfei",
+		"is_hidden": false,
+		"type_id": 1,
+		"gmt_created": "2018-04-23 20:53:33",
+		"id": 1,
+		"transition": [{
+			"transition_id": 1,
+			"transition_name": "提交"
+		}, {
+			"transition_id": 2,
+			"transition_name": "保存"
+		}],
+		"sub_workflow_id": 0,
+		"creator": "admin",
+		"label": {},
+		"field_list": [{
+			"order_id": 20,
+			"field_key": "title",
+			"field_attribute": 2,
+			"value": null,
+			"name": "标题",
+			"field_type_id": 5
+		}, {
+			"order_id": 35,
+			"field_key": "leave_proxy",
+			"field_attribute": 2,
+			"field_type_id": 60,
+			"field_value": null,
+			"field_name": "代理人",
+			"field_choice": {}
+		}, {
+			"order_id": 25,
+			"field_key": "leave_end",
+			"field_attribute": 2,
+			"field_type_id": 30,
+			"field_value": null,
+			"field_name": "结束时间",
+			"field_choice": {}
+		}, {
+			"order_id": 20,
+			"field_key": "leave_start",
+			"field_attribute": 2,
+			"field_type_id": 30,
+			"field_value": null,
+			"field_name": "开始时间",
+			"field_choice": {}
+		}, {
+			"order_id": 40,
+			"field_key": "leave_type",
+			"field_attribute": 2,
+			"field_type_id": 40,
+			"field_value": null,
+			"field_name": "请假类型",
+			"field_choice": {
+				"1": "年假",
+				"2": "调休",
+				"3": "病假",
+				"4": "婚假"
+			}
+		}, {
+			"order_id": 45,
+			"field_key": "leave_reason",
+			"field_attribute": 2,
+			"field_type_id": 55,
+			"field_value": null,
+			"field_name": "请假原因及相关附件",
+			"field_choice": {}
+		}, {
+			"order_id": 30,
+			"field_key": "leave_days",
+			"field_attribute": 2,
+			"field_type_id": 5,
+			"field_value": null,
+			"field_name": "请假天数(0.5的倍数)",
+			"field_choice": {}
+		}]
+	}
+}
+```
+
+
+###### 获取工作流状态详情
+- URL
+api/v1.0/workflows/states/{state_id}
+- method
+get
+- 使用场景
+
+- 请求参数
+无
+
+- 返回数据
+```
+{
+	code: 0,
+	data: {
+		participant: "zhangsan",
+		sub_workflow_id: 0,
+		is_hidden: false,
+		distribute_type_id: 1,
+		state_field: {
+			model: 1
+		},
+		order_id: 0,
+		creator: "admin",
+		type_id: 0,
+		label: {},
+		#自定义标签， json格式保存， 接口调用方可针对状态的标签字段灵活显示前端页面。 如可以设置为 {
+			'appdetail': 1,
+			'projectdetail': 2
+		}
+		表示这个状态下前端需要显示应用详情、 项目详情，含义和前端约定好就行。 loonflow只负责将配置的信息返回给前端
+		gmt_created: "2018-04-23 20:53:33",
+		participant_type_id: 1,
+		workflow_id: 1,
+		name: "新建中",
+		id: 1
+	},
+	msg: ""
+}
+```
+
+###### 获取工作流的状态列表
+- URL
+api/v1.0/workflows/{workflow_id}/states
+- method
+get
+- 使用场景
+可用于用户查询工单列表时选择工作流类型后，显示该工作流类型拥有的状态，然后可以再根据工单当前状态来查询
+- 请求参数
+参数名 | 类型 | 必填 | 说明
+---|---|---|---
+page | int | 否 | 第几页，默认第一页
+per_page | int | 否 | 每页多少行数据
+- 返回数据
+{
+	code: 0,
+	data: {
+		"total": 2,
+		"page": 1,
+		"per_page": 10,
+		"value": [{
+			"id": 1,
+			"name": "发起人编辑中",
+			"workflow_id": 1,
+			"sub_workflow_id": 0,
+			"is_hidden": 0,
+			"order_id": 0,
+			"participant_type_id": 5,
+			"participant": "creator",
+			"distribute_type_id": 1,
+			"state_field_str": {
+				"title": 2,
+				"description": 2,
+				},
+			"label": {},
+			"creator": "loonflow",
+			"gmt_created": "2018-02-27 06:00:00"
+			}]
+	},
+	msg: ""
+#### 工单相关接口
 
 ## 常见问题
 - 如何查看日志:
