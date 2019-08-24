@@ -172,6 +172,45 @@ LOONFLOW 分为两部分:
 ![新建自定义字段](https://github.com/blackholll/loonflow/blob/master/docs/images/workflow_custom_field_config.png)
 ###### 新建状态
 ![新建状态](https://github.com/blackholll/loonflow/raw/master/docs/images/workflow_state_config.png)
+```
+处理人类型及处理人
+    1.个人
+当选择类型为个人时，处理人输入框中请填写此人的username(loonflow用户表中的username字段的值)。如zhangsan
+    2.多人
+当选择类型为多人时，处理人输入框中请填写这些人username(loonflow用户表中的username字段的值)，以逗号隔开。如zhangsan,lisi,wangwu
+    3.部门
+当选择类型为部门时，处理人输入框中请填写对应的部门的id(loonflow部门表中的主键id)
+    4.角色
+当选择类型为角色时，处理人输入框中请填写对应角色的id(loonflow角色表中的主键id)
+    5.变量
+当选择类型为变量时，处理人输入框中请填写creator(工单的创建人)、creator_tl(工单创建人的tl,tl的逻辑是:先获取工单创建人所在部门，然后获取该部门的approvel字段的值，如果为空则取leader字段的值为)。因为部门tl是一个人，但是审批的时候有时候会需要多个人来审批，所以用approvel来支持部门多审批人的情况
+    6.脚本
+当选择类型为脚本时，处理人输入框中请填写脚本(工作流管理-执行脚本中)的id
+    7.工单字段
+当选择类型为工单字段，处理人输入框中请填写该字段的标识。 如请假工单中自定义了一个字段proxy，后续某个状态的处理人是这个代理人，那么处理类型选择工单字段，处理人填写proxy
+    8.父工单字段
+当选择类型为父工单字段，处理人输入框中请填写父工作流中定义的某个字段的标识
+    9. hook(v0.3.17新增的类型)
+当选择类型为hook(工单到达此状态时，loonflow将对外发起一个post请求，请求接受方可以执行相应的动作)时，处理人输入框中需要填写{"hook_url":"http://xxx.com/xx", "hook_token":"xxxx", "wait":true}。其中含义如下:
+hook_url：请求的地址
+hook_token: 发起post请求时用来生成签名信息放到请求的header中，由被请求方分配，此签名是为了保证被请求方能够识别loonflow发起的请求，以保障安全性
+wait: 可选true,false，为true时，loonflow发起hook请求后，立即流转到下个状态。为false时，需要等待被请求方回调后，才会流转
+签名算法如下:
+import time
+timestamp = str(time.time())[:10]
+ori_str = timestamp + hook_token
+signature = hashlib.md5(ori_str.encode(encoding='utf-8')).hexdigest()
+被调用方接收到post请求后，需要采用同样的算法得出signature,校验与请求header中的signature是否一致，且header中的timestamp是在特定的时间内(如2分钟内)，以避免请求被恶意重放
+    10.无
+当状态为初始状态或者结束状态时，处理人类型和处理人可以选择无和留空
+    11. 包含子工作流的需要设置处理人为loonrobot，以保障所有子工单结束时，父工单顺利流转到下个状态
+
+
+
+```
+
+
+
 ###### 新建流转
 工作流流转控制工单状态的变化，流转的名称即工单处理中的按钮的名称，用户点击工单后，系统通过此表中的配置获取到下个状态信息，以更新工单的状态以及做相应的其他操作(执行脚本、通知相关人员等等) 
 ![新建流转](https://github.com/blackholll/loonflow/blob/master/docs/images/workflow_transiton_config.png)
@@ -1589,7 +1628,6 @@ suggestion | varchar | 否 | 处理意见（与处理工单类型，用户在处
 
 loonflow日志的路径是在配置文件里面的，如果是是通过python manage.py runserver启动的，那么先从manage.py中找到当前使用的配置文件路径，然后找到配置文件中日志路径。如果是通过uwsgi部署的，那么找到wsgi.py中使用的配置文件，找到对应配置文件中的日志路径。日志路径默认是当前loonflow启动用户的所在根目录下的loonflow.log文件。 
 
-- 处理人类型与处理人
 
 ## 捐助
 您的支持是我最大的动力,欢迎支付宝扫码捐助
