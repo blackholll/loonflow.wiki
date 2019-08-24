@@ -27,8 +27,10 @@
 
 
 ## 相关常量
-* [Change Log](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
+* [相关常量](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
 
 ## 常见问题
+* [常见问题](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
 
-## 感谢的捐助
+## 其他
+* [捐助](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
