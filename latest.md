@@ -23,6 +23,10 @@ https://github.com/youshutong2080/shutongFlow
 # workflowdemo： bootstrap版本前后端(前后端为分离的调用方demo)
 https://github.com/jimmy201602/workflowdemo
 # 其他版本demo: 欢迎有兴趣的同学提供react版本调用方demo
+
+# loonflow-helper: 一些脚本的demo,如通知脚本、执行脚本、用户同步脚本，欢迎大家一起完善(直接提pr)
+https://github.com/blackholll/loonflow-helper
+
 ```
 # 如何运行
 ### 开发环境
