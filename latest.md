@@ -21,7 +21,7 @@ git checkout vx.x.x  #(具体的版本号，如v0.3.15）拉取代码
 https://github.com/youshutong2080/shutongFlow
 
 # workflowdemo： bootstrap版本前后端(前后端为分离的调用方demo)
-
+https://github.com/jimmy201602/workflowdemo
 # 其他版本demo: 欢迎有兴趣的同学提供react版本调用方demo
 ```
 # 如何运行
