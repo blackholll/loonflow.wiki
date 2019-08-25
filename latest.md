@@ -1503,7 +1503,7 @@ patch
 
 ###### 重试工单脚本
 - 使用场景
-当工单的脚本执行失败后，工单详情接口中获取的数据中script_run_last_result为false.这时可以调用此接口重新执行脚本
+当工单的脚本(或者hook[v0.3.17版本支持])执行失败后，工单详情接口中获取的数据中script_run_last_result为false.这时可以调用此接口重新执行或触发hook
 - URL
 api/v1.0/tickets/{ticket_id}/retry_script
 - method
