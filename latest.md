@@ -82,8 +82,7 @@ python manage.py migrate
 子工作流:工作流的父子层级不体现在工作流记录中，而体现在状态记录中。在配置工作流时，可以给某个工作流的某个状态设置一个子工作流。可以在工作流的不同状态设置不同的子工作流。
 
 流程图:为了方便用户了解工作流的流转规则，可以通过流程图的方式展示给用户，如下
-![admin_homapage](/docs/images/workflow_chart.png)
-
+![](https://github.com/blackholll/loonflow/raw/master/docs/images/workflow_chart.png)
 
 转交:正常情况下工单的流转都是按照其对应工作流设定的规则来流转(状态、处理人类型、处理人等).在实际操作中，比如A提交了个工单，到达运维处理中状态，B接单处理，B在处理过程中发现自己其实处理不了，需要C才能处理。于是将工单转交给C。
 
