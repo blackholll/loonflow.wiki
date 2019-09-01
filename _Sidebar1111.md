@@ -20,6 +20,7 @@
   * [新建状态](https://github.com/blackholll/loonflow/wiki/latest#%E6%96%B0%E5%BB%BA%E7%8A%B6%E6%80%81)
   * [新建流转](https://github.com/blackholll/loonflow/wiki/latest#%E6%96%B0%E5%BB%BA%E6%B5%81%E8%BD%AC)
   * [校验配置是否正确](https://github.com/blackholll/loonflow/wiki/latest#%E6%A0%A1%E9%AA%8C%E9%85%8D%E7%BD%AE%E6%98%AF%E5%90%A6%E6%AD%A3%E7%A1%AE)
+* [性能优化](https://github.com/blackholll/loonflow/wiki/latest#%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96)
 
 ## API文档
 * [接口调用鉴权](https://github.com/blackholll/loonflow/wiki/latest#%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E9%89%B4%E6%9D%83)
