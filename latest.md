@@ -228,6 +228,8 @@ signature = hashlib.md5(ori_str.encode(encoding='utf-8')).hexdigest()
 title,workflow_id, sn, state_id, parent_ticket_id, parent_ticket_state_id, participant_type_id, participant, relation, in_add_node, add_node_man, transition_id, suggestion, usernane, creator, gmt_created, gmt_modified, is_deleted
 
 ```
+#### 性能优化
+当工单自定义字段表(ticket_ticketcustomfield)中记录较多时,调用工单详情接口时会出现响应很慢的情况。可以给此表添加一条索引(ticket_id,field_key字段)
 ## API文档
 #### 接口调用鉴权
 Loonflow作为工作流引擎，正确是的使用姿势是各个系统的后端通过http api调用按照各自的需求来完成工单展示、工单新建、工单处理逻辑
