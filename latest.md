@@ -34,7 +34,7 @@ https://github.com/blackholll/loonflow-helper
 - 修改tasks.py中DJANGO_SETTINGS_MODULE对应的配置文件为实际使用的配置文件
 - 创建python虚拟环境: python3.5
 - 安装依赖包: pip install -r requirements/dev.txt
-- 启动redis
+- 启动redis(用于生成唯一的工单流水号+celery异步任务[执行脚本、通知脚本])
 - 初始化数据库
 ```
 python manage.py makemigrations
@@ -50,7 +50,7 @@ python manage.py migrate
 - 修改tasks.py中DJANGO_SETTINGS_MODULE对应的配置文件为实际使用的配置文件
 - 创建python虚拟环境:python3.5
 - 安装依赖包: pip install -r requirements/pro.txt
-- 启动redis
+- 启动redis(用于生成唯一的工单流水号+celery异步任务[执行脚本、通知脚本])
 - 初始化数据库:
 ```
 python manage.py makemigrations
@@ -1635,35 +1635,4 @@ field_value | dict object | 否 | 需要修改值的字段. 这些字段需要�
 
 - 调用方是否需要保存工单的基础数据
 
-    根据情况而定，如果调用方在显示工单数据的时候需要显示更多相关信息，可以本地保存一份附属信息与loonflow中对应关系。针对本地保存的情况，如果涉及工单流转的字段(如参与人等)，在本地修改时需要同时调用loonflow修改loonflow中保存的字段的值(v0.2版本会提供修改工单字段值的接口)
-
-- 如何限制用户查看工单权限
-  
-    默认会限制工单的查看权限(通过api获取工单详情时,只有username参数是工单相关人员时才能获取到数据)。如果需要放开限制，可以修改工作流配置中的“查看权限校验”为否。权限配置只针对工作流的，多个类型的工作流需要单独配置
-
-- 为何需要同步用户及部门信息到loonflow
-
-    因为工单流转涉及到较多的用户信息获取，所以需要将用户信息(包括部门)同步到loonflow的账户系统中。同步部门信息的时候，如果发现部门被删除，建议修改部门名字，如前面加个 “已废弃:”,否则如果该部门存在某个工单的当前处理人的时候会有问题。用户离职的情况设置is_active=0.另外用户密码请随便填写(为了不允许普通用户登录)。管理员账户请通过python manage.py creatsuperuser来创建。只需要管理员实现一个同步脚本定时执行即可,其他调用方不用考虑此问题
-
-- 如何支持根据工单的自定义字段查询
-
-    loonflow只提供工单基础字段的查询，如果需要针对自定义字段的查询，请在自己系统中保存一份工单数据(注意工单处理过程中，如果有字段修改，也需要更新自己系统中的数据)
-    
-- 工单列表支持排序
-
-    只支持根据创建时间排序。其他字段排序可以在调用方系统中保存一份数据来自己实现排序，然后只有在获取工单详情的时候调用loonflow接口
-
-- 工单类型需要支持多级
-    比如需要支持“运维-权限申请-vpn权限申请”。 因为loonflow的工作流只有一级，如果需要支持多级类型,需要在调用方保存一份工单类型与loonflow工作流关联的数据。表字段可以如下：type_id, type_name, up_type_id, loonflow_workflow_id
-
-- 如何查看日志:
-
-loonflow日志的路径是在配置文件里面的，如果是是通过python manage.py runserver启动的，那么先从manage.py中找到当前使用的配置文件路径，然后找到配置文件中日志路径。如果是通过uwsgi部署的，那么找到wsgi.py中使用的配置文件，找到对应配置文件中的日志路径。日志路径默认是当前loonflow启动用户的所在根目录下的loonflow.log文件。 
-
-
-## 捐助
-您的支持是我最大的动力,欢迎支付宝扫码捐助
-
-![](https://github.com/blackholll/loonflow/raw/master/docs/images/donation_code.png)
-
-
+    根据情况而定，如果调用方
