@@ -1639,4 +1639,6 @@ field_value | dict object | 否 | 需要修改值的字段. 这些字段需要�
 
 ## 其他
 #### 欢迎捐助
-[捐助](https://github.com/blackholll/loonflow/blob/master/docs/images/donation_code.png)
+您的支持是我最大的动力,欢迎支付宝扫码捐助
+
+![欢迎捐助](https://github.com/blackholll/loonflow/blob/master/docs/images/donation_code.png)
