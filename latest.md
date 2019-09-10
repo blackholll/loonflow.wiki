@@ -1636,3 +1636,7 @@ field_value | dict object | 否 | 需要修改值的字段. 这些字段需要�
 - 调用方是否需要保存工单的基础数据
 
     根据情况而定，如果调用方
+
+## 其他
+#### 欢迎捐助
+[捐助](https://github.com/blackholll/loonflow/blob/master/docs/images/donation_code.png)
