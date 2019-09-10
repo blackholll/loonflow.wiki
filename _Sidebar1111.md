@@ -35,4 +35,4 @@
 * [常见问题](https://github.com/blackholll/loonflow/wiki/latest#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 其他
-* [捐助](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
+* [捐助](https://github.com/blackholll/loonflow/wiki/latest#%E6%AC%A2%E8%BF%8E%E6%8D%90%E5%8A%A9)
