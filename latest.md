@@ -1571,6 +1571,64 @@ field_value | dict object | 否 | 需要修改值的字段. 这些字段需要�
 }
 ```
 
+###### 工单当前的参与人详情(r0.3.19以后提供)
+- URL
+/api/v1.0/tickets/{ticket_id}/participant_info
+- method
+GET
+- 请求参数
+无
+
+- 使用场景
+此接口将返回该工单当前的参与人详细信息，如果是部门或角色会返回对应部门角色下所有用户。调用方可基于此提供工单催办的功能。 用户在前端点击催办按钮，前端弹窗要求用户选择通知的类型：短信、邮件、微信、钉钉等等 以及需要的备注信息，然后调用方后端发送相应的通知消息给工单的当前处理人
+
+- 返回数据
+```
+{
+	"msg": "",
+	"data": {
+		"participant_info_list": [{
+			"alias": "\u8d85\u7ea7\u7ba1\u7406\u5458",
+			"username": "admin",
+			"phone": "13888888888",
+			"email": "blackholll@163.com"
+		}, {
+			"alias": "\u8f68\u8ff9",
+			"username": "guiji",
+			"phone": "13888888888",
+			"email": "guiji@163.com"
+		}, {
+			"alias": "\u674e\u78ca",
+			"username": "lilei",
+			"phone": "13888888888",
+			"email": "lilei@163.com"
+		}, {
+			"alias": "\u5f20\u4e09",
+			"username": "zhangsan",
+			"phone": "13888888888",
+			"email": "zhangsan@163.com"
+		}, {
+			"alias": "\u674e\u56db",
+			"username": "lisi",
+			"phone": "13888888888",
+			"email": "lisi@163.com"
+		}, {
+			"alias": "\u738b\u4e94",
+			"username": "wangwu",
+			"phone": "13888888888",
+			"email": "wangwu@163.com"
+		}, {
+			"alias": "\u6770\u514b",
+			"username": "jack",
+			"phone": "13888888888",
+			"email": "jack@163.com"
+		}],
+		"participant_username_list": ["admin", "guiji", "lilei", "zhangsan", "lisi", "wangwu", "jack"]
+	},
+	"code": 0
+}
+```
+
 ## 相关常量
 ```
 状态类型
