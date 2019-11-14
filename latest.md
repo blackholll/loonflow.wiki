@@ -593,40 +593,117 @@ GET
 - 返回数据
 ```
 {
-  msg: "",
-  code: 0,
-  data: {
-    value: {
-      state_id: 1,
-      id: 1,
-      gmt_created: "2018-04-10 16:43:20",
-      gmt_modified: "2018-04-10 16:43:20",
-      sn: "loonflow201804010001",  # 工单流水号
-      field_list: [{   # 需要显示的字段
-        field_choice: [ ], #字段的选项，用于radio\checkbox\select等需要选择的字段，是一个字典的list,如[{1:'中国', 2:'美国', 3:'英国'}]
-        field_attribute: 1, #字段的编辑属性，只读、必填、可选，具体定义见文档首页的"常量定义"
-        field_name: "型号",
-        field_value: null,
-        order_id: 0,
-        field_type_id: 1,
-        field_key: "model"
-      },
-      {
-        field_attribute: 1,
-        order_id: 55,
-        name: "当前处理人",
-        value: "轨迹,王五",
-        field_key: "participant_info.participant_alias",
-        field_type_id: 5
-        }],
-      participant_type_id: 0,
-      title: "dfdsfsfsdf",
-      participant: "zhangsan",
-      workflow_id: 1,
-      creator: "zhangsan",
-      parent_ticket_id: 0
-    }
-  }
+	"code": 0,
+	"msg": "",
+	"data": {
+		"value": {
+			"workflow_id": 2,
+			"in_add_node": true,
+			"gmt_created": "2018-05-15 07:16:38",
+			"id": 17,
+			"relation": "guiji,wangwu,lilei",
+			"title": "vpn\u7533\u8bf72",
+			"sn": "loonflow_201805150001",
+			"parent_ticket_id": 0,
+			"creator": "lilei",
+			"script_run_last_result": true,
+			"gmt_modified": "2018-05-22 07:26:54",
+			"is_rejected": false,
+			"multi_all_person": "{}",
+			"creator_info": {
+				"email": "lilei@163.com",
+				"alias": "\u674e\u78ca",
+				"dept_info": {
+					"creator_info": {
+						"creator_id": 1,
+						"creator_alias": "\u8d85\u7ea7\u7ba1\u7406\u5458"
+					},
+					"leader": "lilei",
+					"parent_dept_info": {
+						"parent_dept_name": "\u603b\u90e8",
+						"parent_dept_id": 1
+					},
+					"approver_info": [],
+					"parent_dept_id": 1,
+					"name": "\u6280\u672f\u90e8",
+					"is_deleted": false,
+					"creator": "admin",
+					"gmt_modified": "2018-05-09 06:45:27",
+					"label": "",
+					"id": 2,
+					"approver": "",
+					"gmt_created": "2018-04-14 23:37:06",
+					"leader_info": {
+						"leader_alias": "\u674e\u78ca",
+						"leader_username": "lilei"
+					}
+				},
+				"username": "lilei",
+				"phone": "13888888888",
+				"is_active": true
+			},
+			"participant_type_id": 3,
+			"state_id": 10,
+			"is_end": false,
+			"is_deleted": false,
+			"field_list": [{
+				"field_value": "loonflow_201805150001",
+				"label": {},
+				"boolean_field_display": {},
+				"field_type_id": 5,
+				"field_template": "",
+				"field_choice": {},
+				"field_key": "sn",
+				"field_attribute": 1,
+				"description": "\u5de5\u5355\u7684\u6d41\u6c34\u53f7",
+				"default_value": null,
+				"order_id": 10,
+				"field_name": "\u6d41\u6c34\u53f7"
+			}, {
+				"field_value": "\u53d1\u8d77\u4eba-\u786e\u8ba4\u4e2d",
+				"label": {},
+				"boolean_field_display": {},
+				"field_type_id": 5,
+				"field_template": "",
+				"field_choice": {},
+				"field_key": "state.state_name",
+				"field_attribute": 1,
+				"description": "\u5de5\u5355\u5f53\u524d\u72b6\u6001\u7684\u540d\u79f0",
+				"default_value": null,
+				"order_id": 41,
+				"field_name": "\u72b6\u6001\u540d"
+			}, {
+				"field_value": "\u603b\u90e8",
+				"label": {},
+				"boolean_field_display": {},
+				"field_type_id": 5,
+				"field_template": "",
+				"field_choice": {},
+				"field_key": "participant_info.participant_name",
+				"field_attribute": 1,
+				"description": "\u5de5\u5355\u7684\u5f53\u524d\u5904\u7406\u4eba",
+				"default_value": null,
+				"order_id": 50,
+				"field_name": "\u5f53\u524d\u5904\u7406\u4eba"
+			}, {
+				"field_value": "vpn\u7533\u8bf7",
+				"label": {},
+				"boolean_field_display": {},
+				"field_type_id": 5,
+				"field_template": "",
+				"field_choice": {},
+				"field_key": "workflow.workflow_name",
+				"field_attribute": 1,
+				"description": "\u5de5\u5355\u6240\u5c5e\u5de5\u4f5c\u6d41\u7684\u540d\u79f0",
+				"default_value": null,
+				"order_id": 60,
+				"field_name": "\u5de5\u4f5c\u6d41\u540d\u79f0"
+			}],
+			"parent_ticket_state_id": 0,
+			"add_node_man": "zhangsan",
+			"participant": "1"
+		}
+	}
 }
 ```
 
