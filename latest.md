@@ -263,7 +263,7 @@ requsts.patch,传参同post
 requests.put, 传参同post
 ```
 注意:
-settings/dev中将签名校验部分(service.permission.api_permission.ApiPermissionCheck)注释掉了。settings/pro中开启的
+开发阶段如果需要在postman中测试接口，避免每次都需要重新生成签名，可以将service.permission.api_permission.ApiPermissionCheck中签名有效期改长些
 
 #### 接口调用逻辑
 ![](https://github.com/blackholll/loonflow/raw/master/docs/images/new_ticket.jpg)
