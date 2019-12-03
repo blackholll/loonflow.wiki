@@ -273,10 +273,15 @@ requests.put, 传参同post
 
 ###### 获取工作流列表
 - URL
+
 api/v1.0/workflows
+
 - method
+
 get
+
 - 使用场景
+
 获取到工作流列表后，用户选择对应的工作流来新建对应的工单。如果需要多级类型，可以在调用方系统保存对应关系。如调用方的“权限申请-VPN权限申请“对应loonflow中id为1的workflow,调用方的“权限申请-服务器权限申请“对应loonflow中id为2的workflow
 - 请求参数
 
@@ -313,10 +318,15 @@ name | varchar | 否 | 支持根据workflow name模糊查询
 
 ###### 获取工作流初始状态
 - URL
+
 api/v1.0/workflows/{workflow_id}/init_state
+
 - method
+
 get
+
 - 请求参数
+
 无
 
 - 返回数据
@@ -413,9 +423,13 @@ get
 
 ###### 获取工作流状态详情
 - URL
+
 api/v1.0/workflows/states/{state_id}
+
 - method
+
 get
+
 - 使用场景
 
 - 请求参数
@@ -454,12 +468,19 @@ get
 
 ###### 获取工作流的状态列表
 - URL
+
 api/v1.0/workflows/{workflow_id}/states
+
 - method
+
 get
+
 - 使用场景
+
 可用于用户查询工单列表时选择工作流类型后，显示该工作流类型拥有的状态，然后可以再根据工单当前状态来查询
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 page | int | 否 | 第几页，默认第一页
@@ -494,9 +515,13 @@ per_page | int | 否 | 每页多少行数据
 #### 工单相关接口
 ###### 获取工单列表
 - URL
+
 /api/v1.0/tickets
+
 - method
+
 GET
+
 - 请求参数
 
 参数名 | 类型 | 必填 | 说明
@@ -556,9 +581,13 @@ category | varchar | 是 | 类型('all':所有工单, 'owner':我创建的工单
 
 ###### 新建工单
 - URL
+
 /api/v1.0/tickets
+
 - method
+
 POST
+
 - 请求参数
 
 参数名 | 类型 | 必填 | 说明
@@ -582,9 +611,11 @@ suggestion | varchar | 否 | 处理意见（与处理工单类型，用户在处
 
 ###### 获取工单详情
 - URL
+
 /api/v1.0/tickets/{ticket_id}
 
 - method
+
 GET
 
 - 请求参数
@@ -709,10 +740,15 @@ GET
 
 ###### 获取工单可以做的操作
 - URL
+
 /api/v1.0/tickets/{ticket_id}/transitions
+
 - method
+
 GET
+
 - 请求参数
+
 无
 
 - 返回数据
@@ -783,11 +819,16 @@ GET
 
 ###### 接单
 - URL
+
 /api/v1.0/tickets/{ticket_id}/accept
+
 - method
+
 post
+
 - 使用场景
 使用接口获取工单当前可以做的的操作后，如果data.value.is_accept==true,则需要用户先接单才能处理，即页面显示接单按钮，用户点击后调用接单接口，将工单的当前处理人设置该用户
+
 - 请求参数
 无
 
@@ -802,12 +843,19 @@ post
 
 ###### 转交
 - URL
+
 api/v1.0/tickets/{ticket_id}/deliver
+
 - method
+
 post
+
 - 使用场景
+
 在工单处理界面可以显示一个按钮“转交”，当用户认为当前工单自己处理不了时，可以将工单转交给合适的人处理
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 target_username | varchar | 是 | 转交对象的用户名
@@ -823,12 +871,19 @@ suggestion | varchar | 否 | 转交意见
 
 ###### 加签
 - URL
+
 api/v1.0/tickets/{ticket_id}/add_node
+
 - method
+
 post
+
 - 使用场景
+
 当用户A提交了一个权限申请工单，达到运维人员处理人中状态，作为运维人员的B在处理过程中发现需要C先处理或者提供一些必要的信息，B才能处理。 那么B在处理工单界面可以点击”加签“按钮，弹窗中选择C。 系统调用loonflow的加签接口将工单加签给C。C处理完后点击”完成“按钮，系统调用loonflow的加签完成接口， 工单处理人将回到B. 那么B就可以按照之前既定流程正常流转下去
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 target_username | varchar | 是 | 加签对象
@@ -844,12 +899,18 @@ suggestion | varchar | 否 | 加签意见
 
 ###### 加签完成
 - URL
+
 api/v1.0/tickets/{ticket_id}/add_node_end
+
 - method
+
 post
+
 - 使用场景
 当A将工单加签给B.B在处理工单时候，界面将只显示“完成“按钮，点击后后端调用此接口，将工单基础表中的is_add_node设置为false
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 suggestion | varchar | 否 | 加签完成意见
@@ -864,10 +925,15 @@ suggestion | varchar | 否 | 加签完成意见
 
 ###### 处理工单
 - URL
+
 api/v1.0/tickets/{ticket_id}
+
 - method
+
 patch
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 transition_id | int | 是 | 流转id
@@ -885,10 +951,15 @@ suggestion | varchar | 否 | 处理意见（与处理工单类型，用户在处
 
 ###### 获取工单流转记录
 - URL
+
 api/v1.0/tickets/{ticket_id}/flowlogs
+
 - method
+
 get
+
 - 请求参数
+
 无
 
 - 返回数据
@@ -985,10 +1056,15 @@ get
 
 ###### 工单处理步骤记录
 - URL
+
 api/v1.0/tickets/{ticket_id}/flowsteps
+
 - method
+
 get
+
 - 请求参数
+
 无
 
 - 返回数据
@@ -1519,12 +1595,19 @@ get
 
 ###### 修改工单状态
 - URL
+
 api/v1.0/tickets/{ticket_id}/state
+
 - method
+
 put
+
 - 使用场景
+
 用于干预工单的当前状态,可以直接将工单状态修改为指定状态，系统会根据state_id获取对应的处理人信息
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 state_id | int | 是 | 目标状态id
@@ -1539,10 +1622,15 @@ state_id | int | 是 | 目标状态id
 
 ###### 批量获取工单状态
 - URL
+
 api/v1.0/tickets/states
+
 - method
+
 get
+
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 ---|---|---|---
 ticket_ids | str | 是 | 工单ids,逗号隔开的字符串
@@ -1566,10 +1654,14 @@ ticket_ids | str | 是 | 工单ids,逗号隔开的字符串
 
 ###### 修改工单字段的值
 - URL
+
 api/v1.0/tickets/{ticket_id}/fields
+
 - method
+
 patch
 - 请求参数
+
 参数名 | 类型 | 必填 | 说明
 --- | --- | --- | ---
 需要修改值的字段的key1 | varchar | 是 | 如需要修改标题，则就是title
@@ -1587,9 +1679,12 @@ patch
 - 使用场景
 当工单的脚本(或者hook[v0.3.17版本支持])执行失败后，工单详情接口中获取的数据中script_run_last_result为false.这时可以调用此接口重新执行或触发hook
 - URL
+
 api/v1.0/tickets/{ticket_id}/retry_script
+
 - method
 post
+
 - 请求参数
 无
 
@@ -1605,9 +1700,13 @@ post
 
 ###### 新增工单评论/注释
 - URL
+
 /api/v1.0/tickets/{ticket_id}/comments
+
 - method
+
 POST
+
 - 请求参数
 
 参数名 | 类型 | 必填 | 说明
@@ -1625,8 +1724,11 @@ suggestion | varchar | 否 | 处理意见（与处理工单类型，用户在处
 
 ###### 工单hook回调
 - URL
+
 /api/v1.0/tickets/{ticket_id}/hook_call_back
+
 - method
+
 POST
 - 请求参数
 
@@ -1650,10 +1752,15 @@ field_value | dict object | 否 | 需要修改值的字段. 这些字段需要�
 
 ###### 工单当前的参与人详情(r0.3.19以后提供)
 - URL
+
 /api/v1.0/tickets/{ticket_id}/participant_info
+
 - method
+
 GET
+
 - 请求参数
+
 无
 
 - 使用场景
